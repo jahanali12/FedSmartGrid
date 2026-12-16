@@ -1,0 +1,5 @@
+__pycache__/
+DATA/
+runs/
+analysis/
+*.npz

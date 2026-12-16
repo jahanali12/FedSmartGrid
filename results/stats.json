@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seasonal_naive_mae": 0.16684329719946805,
+  "payback_nominal": {
+    "ours": {
+      "frac_households_improved": 0.7868,
+      "mean_delta_mae_kwh": 0.0037518765114218696,
+      "median_extra_device_kWh_per_year": 9.083007008558728e-06,
+      "mean_extra_device_kWh_per_year": 7.97136368025817e-06,
+      "frac_fl_cheaper_than_local": 0.1312,
+      "population_kappa_star": 2.425381059558552e-07,
+      "median_household_kappa_star": 2.2836892903288135e-07,
+      "mean_device_J_FL": null
+    },
+    "fedavg_full": {
+      "frac_households_improved": 0.7652,
+      "mean_delta_mae_kwh": 0.005423783265500242,
+      "median_extra_device_kWh_per_year": 0.00023612860926628188,
+      "mean_extra_device_kWh_per_year": 0.0002204260123140344,
+      "frac_fl_cheaper_than_local": 0.0,
+      "population_kappa_star": 4.6393422380823595e-06,
+      "median_household_kappa_star": 3.18558091716727e-06,
+      "mean_device_J_FL": null
+    },
+    "heterofl": {
+      "frac_households_improved": 0.7196,
+      "mean_delta_mae_kwh": 0.00343572147999148,
+      "median_extra_device_kWh_per_year": 4.1645705978118466e-05,
+      "mean_extra_device_kWh_per_year": 4.722621542530282e-05,
+      "frac_fl_cheaper_than_local": 0.0008,
+      "population_kappa_star": 1.5691378110061103e-06,
+      "median_household_kappa_star": 1.017571780524501e-06,
+      "mean_device_J_FL": null
+    }
+  },
+  "sensitivity": {
+    "n_samples": 2000,
+    "spearman_vs_population_kappa_star": {
+      "e_flop_1": -0.009983597495899374,
+      "e_flop_2": 0.032125323531330886,
+      "e_flop_3": 0.07201861650465412,
+      "nbiot_J_per_msg": 0.2911664977916244,
+      "wifi_J_per_kB": 0.030707301176825293,
+      "wifi_J_fixed": 0.2844252936063234,
+      "retrain_per_year": 0.8130691512549598,
+      "tier1_radio_lora": 0.022558232537556303
+    },
+    "kappa_star_quantiles": {
+      "0.0": 1.7225715822935704e-07,
+      "0.05": 8.874799858964349e-07,
+      "0.5": 5.344416251845992e-06,
+      "0.95": 1.391707673858663e-05,
+      "1.0": 2.9920597458445918e-05
+    },
+    "frac_kappa_star_le_0": 0.0
+  },
+  "central_raw_upload_bytes_per_year": 35040
+}

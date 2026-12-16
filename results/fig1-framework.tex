@@ -1,0 +1,53 @@
+% Figure 1: Resource-aware FL framework (design schematic).
+% Compile: pdflatex fig1_framework.tex  ->  fig1_framework.pdf
+% Represents the DESIGN described in Section 3 of manuscript.tex.
+% Must be checked against the implementation before submission.
+% Colours: Okabe-Ito palette (colour-blind safe). Font: Latin Modern sans.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGrey}{HTML}{555555}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  dev/.style={draw=#1, line width=0.8pt, rounded corners=2pt, fill=#1!8, align=center, minimum height=1.25cm, text width=3.6cm},
+  srv/.style={draw=oiGrey, line width=0.8pt, rounded corners=2pt, fill=oiGrey!6, align=center, text width=3.6cm, minimum height=1.0cm},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.7pt, color=oiGrey},
+  lab/.style={font=\scriptsize, color=oiGrey, align=center}
+]
+% Devices (bottom row)
+\node[dev=oiBlue]   (t1) {\textbf{Tier 1}: microcontroller\\narrow sub-model ($w_1$)\\local training, $E$ epochs};
+\node[dev=oiOrange, right=0.5cm of t1] (t2) {\textbf{Tier 2}: home gateway\\medium sub-model ($w_2$)\\local training, $E$ epochs};
+\node[dev=oiGreen,  right=0.5cm of t2] (t3) {\textbf{Tier 3}: aggregator\\full model ($w_3 = 1$)\\local training, $E$ epochs};
+\node[lab, below=0.18cm of t2] (note) {Raw hourly load $x_{i,t}$ never leaves the household device};
+
+% Server (top row)
+\node[srv, above=2.3cm of t1] (sel) {Energy-budgeted\\client selection};
+\node[srv, above=2.3cm of t2] (agg) {Width-wise aggregation\\(HeteroFL-style)};
+\node[srv, above=2.3cm of t3] (acc) {Device energy model\\$E_{i,r}$, Eq.~(2)};
+\node[srv, above=0.55cm of agg, fill=oiGrey!16, text width=11.8cm] (pay) {Energy-payback analysis: payback time $T_i$ and net annual balance $N_i$};
+\begin{scope}[on background layer]
+  \node[draw=oiGrey, dashed, rounded corners=3pt, inner sep=5pt, fit=(sel)(agg)(acc)(pay)] (box) {};
+\end{scope}
+\node[lab, anchor=south west] at (box.north west) {Utility server (simulated): all device links terminate at the server};
+
+\draw[arr] (sel) -- (agg);
+\draw[arr] (agg) -- (acc);
+\draw[arr] (acc.north) -- (acc.north |- pay.south);
+
+% Device <-> server links: straight vertical pairs
+\foreach \t/\s in {t1/sel, t2/agg, t3/acc} {
+  \draw[arr] ([xshift=-5mm]\t.north |- box.south) -- ([xshift=-5mm]\t.north);
+  \draw[arr] ([xshift=5mm]\t.north) -- ([xshift=5mm]\t.north |- box.south);
+}
+\node[lab, fill=white, inner sep=1.5pt] at ($(t1.north)!0.5!(t1.north |- box.south)$) {$\downarrow$ sub-model\quad $\uparrow$ 8-bit update};
+\node[lab, fill=white, inner sep=1.5pt] at ($(t2.north)!0.5!(t2.north |- box.south)$) {$\downarrow$ sub-model\quad $\uparrow$ 8-bit update};
+\node[lab, fill=white, inner sep=1.5pt] at ($(t3.north)!0.5!(t3.north |- box.south)$) {$\downarrow$ sub-model\quad $\uparrow$ 8-bit update};
+\node[lab, anchor=east] at ($(t1.north west)!0.5!(t1.north west |- box.south)+(-0.1,0)$) {radio link:\\NB-IoT,\\LoRaWAN\\or Wi-Fi};
+\end{tikzpicture}
+\end{document}
